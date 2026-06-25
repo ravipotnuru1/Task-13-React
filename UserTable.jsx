@@ -1,0 +1,37 @@
+import React from 'react'
+import useFetchData from './useFetchData'
+
+export default function UserTable() {
+  const {data,loading,error} = useFetchData("https://jsonplaceholder.typicode.com/users")
+  if(loading) return <h2>Loading...</h2>
+  if(error) return <h2 style={{color:"red"}}>{error}</h2>
+  return (
+    <div>
+      <table>
+      <thead>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Website</th>
+      </thead>
+
+      <tbody>
+        
+          {data.map((user)=>(
+            <tr key={user.id}>
+              <td>{user.name}</td>
+              <td>{user.username}</td>
+              <td>{user.email}</td>
+              <td>{user.phone}</td>
+              <td>{user.website}</td>
+            </tr>    
+        ))}
+        
+      </tbody>
+      </table>
+    </div>
+  )
+}
+  
+
